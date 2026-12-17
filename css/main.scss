@@ -8,7 +8,7 @@ $light-color: #666;
 
 body{
     margin: 1.5em;
-    font-family: 'Noto Sans Traditional Chinese', sans-serif;
+    font-family: 'Noto Sans TC', sans-serif;
 }
 
 a{
@@ -382,7 +382,7 @@ section.hero{
 
     body{
         margin: 1.5em 5em;
-        font-family: 'Noto Sans Traditional Chinese', sans-serif;
+        font-family: 'Noto Sans TC', sans-serif;
     }
 
     .facility{
@@ -542,6 +542,226 @@ section.hero{
         }
     }
     
+}
+
+
+// ===== 2026：給店家看的版本 =====
+
+.btn{
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
+    font-size: 1rem;
+    padding: .75em 1.6em;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: background-color .3s, color .3s, border-color .3s;
+
+    &--main{
+        background-color: $main-color;
+        color: $white;
+        &:hover{ background-color: darken($main-color, 10%); }
+    }
+    &--line{
+        border-color: currentColor;
+        color: inherit;
+        &:hover{ border-color: $main-color; color: $main-color; }
+    }
+}
+
+.nowrap{ white-space: nowrap; }
+
+.more-work .section-head{ margin-top: 5rem; }
+
+.hero-cta{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem 0 3rem;
+}
+
+.section-head{
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h2{
+        font-size: 2rem;
+        margin: 0 0 .5rem;
+    }
+    p{
+        color: $light-color;
+        margin: 0;
+    }
+}
+
+.sites{
+    margin: 2rem 0 6rem;
+}
+
+.case{
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto 6rem;
+}
+
+.case-shots{
+    position: relative;
+    padding: 0 12% 2.5rem 0;
+}
+
+.browser{
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    background: $white;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .15);
+    transition: transform .4s ease;
+
+    &::before{
+        content: '';
+        display: block;
+        height: 1.4rem;
+        background:
+            radial-gradient(circle at .8rem 50%, #ff5f57 .28rem, transparent .3rem),
+            radial-gradient(circle at 1.6rem 50%, #febc2e .28rem, transparent .3rem),
+            radial-gradient(circle at 2.4rem 50%, #28c840 .28rem, transparent .3rem),
+            #eceff3;
+    }
+    img{
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    &:hover{ transform: translateY(-4px); }
+}
+
+.phone{
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 30%;
+    border: 6px solid #1b1b1b;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #1b1b1b;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .25);
+
+    img{
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 9 / 17;
+        object-fit: cover;
+        object-position: top;
+    }
+}
+
+.case-tag{
+    color: $main-color;
+    font-size: .95rem;
+    letter-spacing: .1em;
+    margin: 0;
+}
+
+.case-info{
+    h3{
+        font-size: 1.8rem;
+        margin: .3rem 0 1rem;
+    }
+    .btn{ margin-top: 1.5rem; }
+}
+
+.case-lead{
+    line-height: 1.8;
+    margin: 0 0 1rem;
+}
+
+.case-list{
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+
+    li{
+        position: relative;
+        padding-left: 1.5rem;
+        line-height: 1.7;
+        margin-bottom: .5rem;
+        color: #333;
+
+        &::before{
+            content: '';
+            position: absolute;
+            left: 0;
+            top: .6em;
+            width: .5rem;
+            height: .5rem;
+            border-radius: 50%;
+            background: $main-color;
+        }
+    }
+}
+
+.case-chips{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+
+    span{
+        font-size: .85rem;
+        padding: .25em .9em;
+        border: 1px solid rgba($main-color, .5);
+        color: darken($main-color, 8%);
+        border-radius: 99px;
+    }
+}
+
+.facility .tools{
+    text-align: center;
+    color: $light-color;
+    line-height: 1.8;
+    margin-top: 1rem;
+}
+
+.contact{
+    text-align: center;
+    padding: 4rem 1rem;
+    margin-top: 4rem;
+    background: rgba($main-color, .06);
+    border-radius: 12px;
+
+    h2{
+        font-size: 2rem;
+        margin: 0 0 1rem;
+    }
+    p{
+        max-width: 36em;
+        margin: 0 auto 2rem;
+        line-height: 1.8;
+        color: #333;
+    }
+}
+
+.contact-btns{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+@media only screen and (min-width: 920px){
+    .case{
+        grid-template-columns: 1.3fr 1fr;
+        gap: 4rem;
+
+        &--rev{
+            .case-shots{ order: 2; padding: 0 0 2.5rem 12%; }
+            .phone{ right: auto; left: 0; }
+        }
+    }
+    .phone{ width: 26%; }
+    .hero-cta .btn--line{ color: $black; }
 }
 
 @keyframes introLoad{
